@@ -98,7 +98,7 @@ jobs:
           plugin_marketplaces: ${{ runner.temp }}/ponytail
           plugins: ponytail@ponytail
           claude_args: |
-            --model claude-opus-5-5
+            --model claude-opus-5-6
             --allowedTools "Read,Glob,Grep,Write,Bash(gh issue:*),Bash(git log:*),Bash(git grep:*),Bash(ls:*)"
             --max-turns 40
             --include-hook-events
@@ -211,7 +211,7 @@ jobs:
           plugin_marketplaces: ${{ runner.temp }}/ponytail
           plugins: ponytail@ponytail
           claude_args: |
-            --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --allowedTools Bash,Read,Edit,MultiEdit,Write,Glob,Grep,WebFetch,TodoWrite
             --max-turns 150
             --include-hook-events
@@ -309,7 +309,7 @@ jobs:
             --max-turns 100
             --include-hook-events
             --append-system-prompt "Follow CLAUDE.md. Write a failing test first for any logic change. Run the repo's checks before pushing; never skip, disable, edit or delete an existing test to get green. After pushing, update the PR body so every section of the PR template, especially Done when and How it was tested, matches the new state. You cannot push files under .github/workflows; put such edits in the PR body as an owner step. Never merge."
-            --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
       - name: Ponytail loaded?
         if: always() && steps.claude.outputs.execution_file != ''
         run: |
@@ -366,7 +366,7 @@ jobs:
             ponytail@ponytail
             code-review@claude-plugins-official
           claude_args: |
-            --model claude-opus-5-5
+            --model claude-opus-5-6
             --allowedTools "Read,Glob,Grep,Write,Skill,Agent,Task,Bash(gh pr:*),Bash(gh api:*),Bash(gh issue view:*),Bash(git log:*),Bash(git diff:*),Bash(git blame:*),Bash(git show:*)"
             --max-turns 60
             --include-hook-events
