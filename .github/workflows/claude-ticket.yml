@@ -83,7 +83,7 @@ jobs:
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.gate.outputs.run == 'true'
 
       - name: Get ponytail
@@ -181,20 +181,20 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.gate.outputs.run == 'true'
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.gate.outputs.run == 'true' && hashFiles('package.json') != '' && hashFiles('.nvmrc', '.node-version') == ''
         with:
           node-version: 24
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.gate.outputs.run == 'true' && hashFiles('.nvmrc', '.node-version') != ''
         with:
           node-version-file: ${{ hashFiles('.nvmrc') != '' && '.nvmrc' || '.node-version' }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.gate.outputs.run == 'true' && hashFiles('pyproject.toml', 'requirements*.txt') != ''
         with:
           python-version: "3.12"
@@ -281,18 +281,18 @@ jobs:
       id-token: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: hashFiles('package.json') != '' && hashFiles('.nvmrc', '.node-version') == ''
         with:
           node-version: 24
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: hashFiles('.nvmrc', '.node-version') != ''
         with:
           node-version-file: ${{ hashFiles('.nvmrc') != '' && '.nvmrc' || '.node-version' }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: hashFiles('pyproject.toml', 'requirements*.txt') != ''
         with:
           python-version: "3.12"
@@ -345,7 +345,7 @@ jobs:
           [ -n "$pr" ] || { echo "No open PR (the build may have stopped on a question)."; }
           echo "number=$pr" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.pr.outputs.number != ''
         with:
           fetch-depth: 0
